@@ -1,6 +1,267 @@
+:root {
+  --cor-fundo-leve: #24143F;
+  --cor-fundo3: #141E30;
+  --cor-fundo2:#2b4578;
+  --cor-fundo: #120A24;
+  --cor-texto-leve: #cccc;
+  --cor-texto:#A5B1C6;
+  --cor-texto-grande: #ffffff;
+  --cor-borda: #293951;
+  --cor-fundo-botao: #4590f2;
+  --cor-fundo-texto: #214c856e;
+  --cor-texto-botao: #4093ff;
+  --fonte-titulo: "Space Grotesk", sans-serif;
+  --fonte-texto: "Inter", sans-serif;
+  --fonte-code: "JetBrains Mono", monospace;
+}
+
 *{
     margin:0;
     padding: 0;
     box-sizing: border-box;
 }
 
+body{
+    font-family: var(--fonte-texto);
+    line-height: 1.6;
+    background-color: var(--cor-fundo);
+}
+
+#texto-nav{
+    padding: 5px;
+    display: flex;
+    gap: 10px;
+    margin-left: 75px;
+    font-family: var(--fonte-code);
+}
+
+#icon-nav{
+    font-size: 25px;
+    color: var(--cor-fundo-botao);
+}
+
+.texto-nav-p{
+    color: var(--cor-texto-grande);
+    font-size: 20px;
+}
+
+.nav-principal a{
+    font-family: var(--fonte-code);
+    color: var(--cor-texto-leve);
+    text-decoration: none;
+}
+
+.container-nav{
+    display: flex;
+    flex-direction: row;
+    text-align: center;
+    justify-content: space-around;
+    padding: 25px;
+    border-bottom: 2px solid;
+    border-color: var(--cor-borda);
+    background-color: var(--cor-fundo);
+}
+
+.nav-principal{
+    display: flex;
+    gap: 90px;
+    padding: 0 125px 0 0;
+}
+
+.nav-principal .link-nav{
+    padding: 6px 10px;
+    border: 2px solid transparent;
+    border-radius: 6px;
+    transition: 0.5s;
+}/*Antes o link crescia e empurrava as tags vizinhas, agora não empurra e o espaço já fica reservado com uma borda invisivel*/
+
+.nav-principal a:hover{
+    border: 2px solid var(--cor-borda);
+    background-color: var(--cor-fundo3);
+    color: var(--cor-texto-grande);
+    border-radius: 10px;
+    padding: 9px;
+}
+
+.container-main{
+    width: 100%;
+    max-width: 100vw;
+    background-color: var(--cor-fundo);
+}
+
+.main{
+    display: grid;
+    padding: 60px 55px;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 48px;
+    min-height: calc(100vh - 100px);/*100vh é a altura da tela e tirando 100px caso mude de altura*/
+}
+
+.titulo-main{
+    display: inline-block;
+    padding: 8px 18px;
+    font-size: 13px;
+    border-radius: 20px;
+    background-color: var(--cor-fundo-texto);
+    color: var(--cor-texto-botao);
+}
+
+.texto-main{
+    padding: 32px 0;
+}
+
+.saudacao{
+    font-family: var(--fonte-code);
+    color: var(--cor-texto-botao);
+}
+
+.nome{
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2.5rem, 5vw, 3.5rem);/*É o minimo, ideal e máxmo. acompanha a largura da tela que é 5w*/
+    line-height: 1.1;
+    color: var(--cor-texto-grande);
+}
+
+/*Anotação
+perspective quanto maior o valor mais 2D e quanto menor mais 3D
+rotateY - roda o eixo Y(TIPO PORTA)
+rotateX - roda o eixo X(TIPO UM ALÇAPÃO)
+*/
+
+.cargo{
+    font-family: var(--fonte-titulo);
+    font-size: 1.8rem;
+    color: var(--cor-texto-botao);
+    margin: 8px 0 16px;
+}
+
+.descricao{
+    color: var(--cor-texto);
+    max-width: 500px;
+}
+
+.buttons{
+    display: flex;
+    flex-wrap: wrap;/*se os botões não couberem lado a lado, um desce para a linha de baixo*/
+    gap: 16px;
+    margin-top: 32px;
+}
+
+.button{
+    padding: 12px 24px;
+    border: 2px solid var(--cor-fundo-botao);
+    border-radius: 8px;
+    background-color: var(--cor-fundo-botao);
+    color: var(--cor-fundo);
+    font-weight: 600;/*deixa o texto do botão mais forte*/
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.button:hover{
+    transform: translateY(-4px);/*o botão "levanta" 4px no hover sem empurrar nada ao redor.*/
+}
+
+#button-contorno{
+    background-color: transparent;
+    color: var(--cor-texto-botao);
+}
+
+.status{
+    font-family: var(--fonte-code);
+    font-size: 0.85rem;/*vira uma etiqueta: pequena para não brigar com o nome, em maiúsculas para continuar visível*/
+    text-transform: uppercase;
+    color: var(--cor-texto);
+}
+
+/* foto com um toque 3D */
+.main-foto{
+    perspective: 1000px;/*fica no pai e cria a profundidade. Quanto menor o valor, mais exagerado o 3D*/
+    justify-self: center;
+}
+
+.main-foto img{
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 3 / 4;/*Entender melhor - mantém um formato de retrato, um pouco mais alto que largo*/
+    object-fit: cover;/*preenche esse formato sem esticar a foto, cortando o que sobrar*/
+    border-radius: 24px;
+    box-shadow: 0 20px 60px #4590f255;
+    transition: transform 0.4s;
+}
+
+.main-foto img:hover{
+    transform: rotateY(-10deg) rotateX(5deg);
+    /*rotateY gira como uma porta e rotateX inclina como a tampa de um notebook. Ângulos pequenos dão o efeito sem distorcer seu rosto*/
+}
+
+/* celular */
+@media (max-width: 900px){
+    .main{
+        grid-template-columns: 1fr;
+        padding: 40px 24px;
+    }
+}
+
+.sobre-mim{
+    width: 100%;
+    max-width: 100vw;
+    display: grid;
+    background-color: var(--cor-fundo-leve);
+    padding: 60px 75px;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 48px;
+    min-height: calc(100vh - 100px);
+}
+
+.coluna-foto{
+    perspective: 1000px;/*fica no pai e cria a profundidade. Quanto menor o valor, mais exagerado o 3D*/
+    justify-self: center;
+    padding: 0 80px;
+}
+
+.coluna-foto img{
+    width: 100%;
+    max-width: 450px;
+    aspect-ratio: 3 / 4;/*Entender melhor - mantém um formato de retrato, um pouco mais alto que largo*/
+    object-fit: cover;/*preenche esse formato sem esticar a foto, cortando o que sobrar*/
+    border-radius: 24px;
+    box-shadow: 0 20px 60px #4590f255;
+    transition: transform 0.4s;
+}
+
+.coluna-foto img:hover{
+    transform: rotateY(7deg) rotateX(4deg);    
+}
+
+.conhecimentos{
+    display: flex;
+    flex-direction: row;
+    gap: 25px;
+    padding: 35px 0px;
+}
+
+.conhecimentos-single{
+    background-color: var(--cor-fundo3);
+    padding: 15px 35px;
+    border-radius: 20px;
+    border: 1px solid var(--cor-borda);
+}
+
+#html{
+    color: #ECA888;
+}
+
+#css{
+    color: #8FBCFF;
+}
+
+#js{
+    color: #F2D57B;
+}
+
+#sql{
+    color: #AFA5FF;
+}

@@ -3,32 +3,76 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
     <title>Pedro-Melo.Dev</title>
 </head>
 <body>
     <section class="container-nav">
         <nav class="nav-principal">
-            <span id="texto-nav">pedro-melo.dev <span id="icon-nav">/</span></span>
-            <a href="index.html">Início</a>
-            <a href="#">Sobre mim</a>
-            <a href="#">Projetos</a>
-            <a href="#">Contato</a>
-            <a href="#">Vamos conversar</a>
+            <p id="texto-nav" class="texto-nav-p">pedro-melo.dev <span id="icon-nav">/</span></p>
+            <a class="link-nav" href="index.html">Início</a>
+            <a class="link-nav" href="#sobre-mim">Sobre mim</a>
+            <a class="link-nav" href="./projetos.html">Projetos</a>
+            <a class="link-nav" href="#">Contato</a>
+            <a class="link-nav" href="#">Vamos conversar</a>
         </nav>
     </section>
 
     <section class="container-main">
         <main class="main">
-            <h2>Em transição de carreira. Disponivél para contratação</h2>
-            <p>Olá sou,</p>
-            <p>Pedro Henrique de Melo.</p>
-            <p>Desenvolvedor Front-End</p>
-            <p>Colocar um texto</p>
-            <a href="/assets/files/Curriculo - Pedro Henrique.pdf" download="Curriculo - Pedro Henrique.pdf">Baixar Cúrriculo!</a>
-            <a href="https://github.com/PedroMelo20?tab=repositories">Meu GitHub</a>
-            <!--USAR PADDING BOTTOM-->
-            <span>EM BUSCA DA PRIMEIRA OPORTUNIDADE COMO DEV JÚNIOR</span>
+            <div class="coluna-texto">
+                <p class="titulo-main">EM TRANSIÇÃO DE CARREIRA. DISPÓNIVEL PARA CONTRATAÇÃO</p>
+
+                <div class="texto-main">
+                    <p class="saudacao">Olá, sou</p>
+                    <h1 class="nome">Pedro Henrique de Melo.</h1>
+                    <h2 class="cargo">Desenvolvedor Front-End</h2>
+                    <p class="descricao">Colocar um texto</p>
+
+                    <div class="buttons">
+                        <a class="button" href="../assets/files/Curriculo - Pedro Henrique.pdf" download>Baixar Currículo</a>
+                        <a class="button" id="button-contorno" href="https://github.com/PedroMelo20?tab=repositories" target="_blank" rel="noopener">Meu GitHub</a>
+                    </div>
+                </div>
+
+                <span class="status">Em busca da primeira oportunidade como Dev Júnior</span>
+            </div>
+
+            <div class="main-foto">
+                <img src="../assets/img/foto-inicio.jpeg">
+            </div>
         </main>
+    </section>
+
+    <section class="sobre-mim" id="sobre-mim">
+        <div class="coluna-foto">
+            <img src="../assets/img/foto-pedro.png">
+        </div>
+
+        <div class="coluna-texto">
+            <p class="saudacao">1001001 | SOBRE MIM</p>
+            <h1 class="nome">Um novo desafio, mas com mais força</h1>
+            <p class="descricao">Estou em transição de carreira, atuei 3 anos
+             no Grupo Casas Bahia como Analista de Chargeback, sei trabalhar em equipe,
+             gosto de aprender, solução de problemas, raciocinio lógico, ética.
+            <br>
+            <br>
+             Hoje estou construindo projetos para aprimorar mais minhas habilidades, 
+             expandir minha criatividade e geração de ideias. Busco minha primeira
+             oportunidade em TI como um desenvolvedor junior Front-End.
+            </p>
+            <p class="descricao">Meus conhecimentos</p>
+            <div class="conhecimentos">
+                <div class="conhecimentos-single" id="html">HTML</div>
+                <div class="conhecimentos-single" id="css">CSS</div>
+                <div class="conhecimentos-single" id="js">JAVASCRIPT</div>
+                <div class="conhecimentos-single" id="sql">SQL</div>
+            </div> 
+            </p>
+        </div>
     </section>
 
 </body>
