@@ -265,3 +265,72 @@ rotateX - roda o eixo X(TIPO UM ALÇAPÃO)
 #sql{
     color: #AFA5FF;
 }
+
+html, body{
+    overflow-x: clip;
+}
+
+.container-main{
+    position: relative;
+}
+
+.colunad-foto{
+    position: relative;
+    z-index: 5;
+    width: min(380px, 100%);
+}
+
+.coluna-foto img{
+    display: block;
+}
+
+#sobre-mim{
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    align-items: center;
+    gap: 48px;
+    min-height: 100vh;
+    padding: 60px 55px;
+    background-color: var(--cor-fundo-leve);
+    color: var(--cor-texto-grande);
+}
+
+#destino{
+    width: min(380px, 100%);
+    aspect-ratio: 4/5;
+    justify-self: center;
+}
+
+@media (max-width: 900px) {
+    #sobre { grid-template-columns: 1fr; }
+    #destino, .simbolo { display: none; }
+}
+
+
+.projetos{
+    padding: 30px 25px;
+}
+
+.projetos h1{
+    font-family: var(--fonte-titulo);
+    color: var(--cor-texto-grande);
+}
+
+.projetos p{
+    font-family: var(--fonte-code);
+    color: var(--cor-texto);
+}
+
+.projetos-card{
+    display: flex;
+    justify-content: space-around;
+    justify-self: center;
+    gap: 35px;
+    padding: 55px 0 0 0;
+}
+
+.projeto{
+    padding: 8px;
+    width: max (1500px, 100%);
+    background-color: #4093ff;
+}
