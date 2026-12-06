@@ -28,35 +28,27 @@ body{
 }
 
 #texto-nav{
-    padding: 5px;
-    display: flex;
+    display: flex;  
     gap: 10px;
-    margin-left: 75px;
     font-family: var(--fonte-code);
 }
 
 #icon-nav{
-    font-size: 25px;
+    font-size: 15px;
     color: var(--cor-fundo-botao);
+    padding-right: 150px;
 }
 
 .texto-nav-p{
     color: var(--cor-texto-grande);
-    font-size: 20px;
-}
-
-.nav-principal a{
-    font-family: var(--fonte-code);
-    color: var(--cor-texto-leve);
-    text-decoration: none;
+    font-size: 15px;
 }
 
 .container-nav{
     display: flex;
     flex-direction: row;
-    text-align: center;
     justify-content: space-around;
-    padding: 25px;
+    padding: 25px 40px;
     border-bottom: 2px solid;
     border-color: var(--cor-borda);
     background-color: var(--cor-fundo);
@@ -64,12 +56,19 @@ body{
 
 .nav-principal{
     display: flex;
-    gap: 90px;
-    padding: 0 125px 0 0;
+    align-items: center;
+    gap: clamp(16px, 4vw, 60px);
+    padding-right: 200px;
+}
+
+.nav-principal a{
+    font-family: var(--fonte-code);
+    color: var(--cor-texto-leve);
+    text-decoration: none;
+    font-size: 15px;
 }
 
 .nav-principal .link-nav{
-    padding: 6px 10px;
     border: 2px solid transparent;
     border-radius: 6px;
     transition: 0.5s;
@@ -264,4 +263,81 @@ rotateX - roda o eixo X(TIPO UM ALÇAPÃO)
 
 #sql{
     color: #AFA5FF;
+}
+
+.container-projetos{
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+.head-projetos{
+    padding-bottom: 32px;
+}
+
+.titulo-head{
+    color: var(--cor-texto-grande);
+    font-family: var(--fonte-titulo);
+    font-size: clamp(2rem, 4vw, 3rem);/*Se considera tamanho - 1° Minimo tamanho/ 2° Tamanho ideal / 3° Tamanho maximo*/
+    line-height: 1.2;
+}
+
+.head-projetos h1{
+    color: var(--cor-texto-grande);
+    font-family: var(--fonte-titulo);
+}
+
+.sub-projetos{
+    color: var(--cor-texto);
+}
+
+.projetos-card{
+    display: grid;/*Grid é melhor para cards*/
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+}
+
+.projetos-single{ /*Texto dentro do card*/
+    display: flex;
+    flex-direction: column;
+    border-radius: 10px;
+    gap: 12px;
+    padding: 16px;
+    background-color: var(--cor-fundo3);
+    border: 1px solid var(--cor-borda);
+    border-radius: 16px;
+    transition: 0.3s;
+}
+
+.projetos-single:hover{
+    transform: translateY(-6px);
+    border-color: var(--cor-fundo-botao);
+}
+
+.projetos-single img{
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.tag-projeto{
+    font-family: var(--fonte-code);
+    font-size: 0.75rem;
+    color: var(--cor-texto-botao);
+}
+
+.titulo-card{
+    font-family: var(--fonte-titulo);
+    font-size: 1.3rem;
+    color: var(--cor-texto-grande);
+}
+
+.texto-card{
+    font-size: 0.9rem;
+    color: var(--cor-texto);
+}
+
+@media (max-width: 900px){
+    .projetos-card{ grid-template-columns: 1fr; }  /* celular: 1 coluna */
 }
