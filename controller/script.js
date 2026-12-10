@@ -1,26 +1,27 @@
 gsap.registerPlugin(ScrollTrigger);
 
-//Anima no computador e se a pessoa não pediu menos movimento
+const origem = document.querySelector('.main-foto');
+const destino = document.querySelector('.destino-foto');
 
-gsap.matchMedia().add("(min-width:901px) and (prefers-reduced-motion: no-preference)",()=>{
-    const foto = document.querySelector(".coluna-foto");
-    const destino = document.querySelector("#destino");
-
-    const tl = gsap.timeline({
-        scrollTrigger: {
-            trigger: "#sobre-mim",
-            start: "top bottom",
-            end: "top top",
-            scrub: 1,// segue o scroll com leve suavidade
-            invalidateOnRefresh: true  // recalcula se a janela mudar
-        }
-    });
-
-    tl.to(foto, {
-        x: ()=> destino.getBoundingClientRect().left - foto.getBoundingClientRect().left,
-        y: ()=> destino.getBoundingClientRect().top - destino.getBoundingClientRect().top,
-        rotationY: 360,
-        transformPerspective: 100,
-        ease: "none"
-    }, "voo"); 
+var tl = gsap.timeline({
+    scrollTrigger: {
+        trigger: '.sobre-mim',
+        start: '0% 95%', // COMEÇA QUANDO A 2ª SEÇÃO APARECE
+        end: '70% 50%',  // TERMINA QUANDO 70% DELA CHEGA AO MEIO DA TELA
+        scrub: true,
+        invalidateOnRefresh: true, 
+    }
 });
+
+tl.to(
+    '#minha_foto',
+    {
+        top: () => destino.getBoundingClientRect().top - origem.getBoundingClientRect().top, //Calcular os pixel a ficar distante entre o tamanho original e o destino
+        left: () => destino.getBoundingClientRect().left - origem.getBoundingClientRect().left,
+        width: () => destino.offsetWidth,
+        height: () => destino.offsetHeight,
+    },
+    'imagem'
+);
+
+window.addEventListener('load', () => ScrollTrigger.refresh());
