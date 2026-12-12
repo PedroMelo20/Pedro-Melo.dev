@@ -400,3 +400,114 @@ rotateX - roda o eixo X(TIPO UM ALÇAPÃO)
     .sobre-mim { flex-direction: column; }
     .coluna-foto { display: none; }
 }
+
+.contatos{
+    width: 100%;
+    height: 100vh;
+    margin: 0 auto;
+    padding: 110px 50px 0 50px;
+}
+
+.contatos h2{
+    font-size: 14px;
+}
+
+.contatos h1{
+    padding: 0;
+    margin: 0;
+    color: transparent;
+    background: radial-gradient(
+    circle,
+    rgba(50, 138, 156, 1) 0%,
+    rgba(114, 83, 237, 1) 30%,
+    rgba(255, 255, 255, 1) 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+    font-size: 75px;
+}
+
+#sub-titulo-cntt{ 
+    color: transparent;
+    background: radial-gradient(
+    circle,
+    rgba(68, 21, 237, 1) 0%,
+    rgba(50, 138, 156, 1) 50%,
+    rgba(114, 83, 237, 1) 100%
+    );
+    background-clip: text;
+    -webkit-background-clip: text;
+}
+
+.paragrafo-cntt{
+    max-width: 350px;
+    color: var(--cor-texto);
+}
+
+.container-cards-cntt{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);   /* 3 colunas iguais */
+    gap: 24px;
+    max-width: 900px;
+    padding-top: 25px;
+}
+
+.card-cntt{
+    --cor: var(--cor-borda);       /* cada card troca esta cor */
+    position: relative;            /* o link vai se apoiar nele */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 24px 16px;
+    text-align: center;
+    background-color: var(--cor-fundo3);
+    border: 1px solid var(--cor);
+    border-radius: 16px;
+    box-shadow: 0 0 24px -6px var(--cor);   /* brilho suave */
+}
+
+.card-cntt img{
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+}
+
+.span-cntt{
+    font-family: var(--fonte-titulo);
+    font-size: 18px;
+    font-weight: bold;
+    color: var(--cor-texto-grande);
+}
+
+.card-cntt p{
+    font-size: 13px;
+    color: var(--cor-texto);
+}
+
+.icon-link-cntt{
+    display: flex;
+    margin-top: auto;              /* empurra a seta para o fim do card */
+    color: var(--cor-texto-grande);
+    transition: 0.3s;
+}
+
+.card-cntt:hover .icon-link-cntt{
+    color: var(--cor);
+}
+
+/* uma cor para cada card */
+#linkedin{ --cor: #0a66c2; }
+#whatsapp{ --cor: #25d366; }
+
+#instagram{                        /* borda em degradê */
+    --cor: #c13584;
+    border: 1px solid transparent;
+    background:
+        linear-gradient(var(--cor-fundo3), var(--cor-fundo3)) padding-box,
+        linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045) border-box;
+}
+
+@media (max-width: 700px){
+    .container-cards-cntt{ grid-template-columns: 1fr; }
+}
