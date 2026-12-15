@@ -313,7 +313,7 @@ rotateX - roda o eixo X(TIPO UM ALÇAPÃO)
     display: grid;/*Grid é melhor para cards*/
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
-    padding-top: 65px;
+    padding-top: 55px;
 }
 
 .projetos-single{ /*Texto dentro do card*/
