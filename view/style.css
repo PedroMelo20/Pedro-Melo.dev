@@ -279,7 +279,8 @@ rotateX - roda o eixo X(TIPO UM ALÇAPÃO)
     width: 100%;
     height: 100vh;
     margin: 0 auto;
-    padding: 85px 24px;
+    padding: 100px 24px;
+
 }
 
 .head-projetos{
@@ -312,6 +313,7 @@ rotateX - roda o eixo X(TIPO UM ALÇAPÃO)
     display: grid;/*Grid é melhor para cards*/
     grid-template-columns: repeat(3, 1fr);
     gap: 32px;
+    padding-top: 65px;
 }
 
 .projetos-single{ /*Texto dentro do card*/
