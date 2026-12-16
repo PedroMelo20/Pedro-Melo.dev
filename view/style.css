@@ -1,18 +1,18 @@
 :root {
-  --cor-fundo-leve: #24143F;
-  --cor-fundo3: #141E30;
-  --cor-fundo2:#2b4578;
-  --cor-fundo: #120A24;
-  --cor-texto-leve: #cccc;
-  --cor-texto:#A5B1C6;
-  --cor-texto-grande: #ffffff;
-  --cor-borda: #293951;
-  --cor-fundo-botao: #4590f2;
-  --cor-fundo-texto: #214c856e;
-  --cor-texto-botao: #4093ff;
-  --fonte-titulo: "Space Grotesk", sans-serif;
-  --fonte-texto: "Inter", sans-serif;
-  --fonte-code: "JetBrains Mono", monospace;
+--cor-fundo-leve: #24143F;
+--cor-fundo3: #141E30;
+--cor-fundo2:#2b4578;
+--cor-fundo: #120A24;
+--cor-texto-leve: #cccc;
+--cor-texto:#A5B1C6;
+--cor-texto-grande: #ffffff;
+--cor-borda: #293951;
+--cor-fundo-botao: #4590f2;
+--cor-fundo-texto: #214c856e;
+--cor-texto-botao: #4093ff;
+--fonte-titulo: "Space Grotesk", sans-serif;
+--fonte-texto: "Inter", sans-serif;
+--fonte-code: "JetBrains Mono", monospace;
 }
 
 *{
@@ -23,13 +23,13 @@
 
 html,
 body {
-  scrollbar-width: none; /* Firefox */
-  -ms-overflow-style: none; /* Edge */
+scrollbar-width: none; /* Firefox */
+-ms-overflow-style: none; /* Edge */
 }
 
 html::-webkit-scrollbar,
 body::-webkit-scrollbar {
-  display: none; /* Chrome, Safari, Opera */
+display: none; /* Chrome, Safari, Opera */
 }
 
 body{
@@ -513,15 +513,103 @@ rotateX - roda o eixo X(TIPO UM ALÇAPÃO)
 }
 
 #svg-fundo{
-  position: fixed;
-  top: 0;
-  right: 0;
-  height: 100vh;
-  width: 38vw;
-  z-index: -1;          /* fica atrás de tudo */
-  pointer-events: none; /* não atrapalha os cliques */
+position: fixed;
+top: 0;
+right: 0;
+height: 100vh;
+width: 38vw;
+z-index: -1;          /* fica atrás de tudo */
+pointer-events: none; /* não atrapalha os cliques */
 }
 
 #projeto-3{
     border: 2px solid var(--cor-borda);
+}
+
+@media (max-width: 900px) {
+    .projetos-card { 
+        grid-template-columns: repeat(2, 1fr); 
+    }
+    .nav-principal { 
+        padding-right: 0; 
+    }
+    #icon-nav { 
+        padding-right: 40px; 
+    }
+}
+
+@media (max-width: 600px) {
+    .container-nav{
+        padding: 15px 16px;
+        height: auto; /*A barra cresce caso os links quebrem*/
+        justify-content: center;/*Centraliza o menu*/
+    }
+    
+    .nav-principal{
+        flex-wrap: wrap;/*Caso não caibem em linha os links descem para a próxima linha*/
+        justify-content: center;
+        padding-right: 0;
+        gap: 12px;
+    }
+    
+    #icon-nav{
+        padding-right: 0;
+    }
+
+    #texto-nav{
+        display: none;
+    } /*Junto do icon, esconde o texto para sobrar mais espaços aos links*/
+
+    .main, 
+    .sobre-mim{
+        grid-template-columns: 1fr; /*Texxto e foto um embaixo do outro*/
+        height: auto;/*Tira a autoria anterior e deixa para usar a dos celulares*/
+        min-height: auto;
+        padding: 100px 20px 40px; 
+        gap: 24px;
+    }
+
+    .sobre-mim{
+        flex-direction: column;
+    }
+
+    .main-foto{
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto;
+    }
+    
+    .coluna-foto, 
+    .destino-foto{ 
+        padding: 0; 
+    }
+
+    .conhecimentos{ 
+        flex-wrap: wrap; /*mesma lógica do wrap dos links, caso quebre vai para linah de baixo*/
+    }
+
+    .container-main,
+    .container-projetos{
+        height: auto;
+    }
+
+    .projetos-card, 
+    .container-cards-cntt{ 
+        grid-template-columns: 1fr; 
+    }/*Mesma lógica do main e o sobre-mim*/
+
+    .contatos{ 
+        padding: 100px 20px 40px; 
+    }/*Maioria dos paddings auterados é redução de padding*/
+
+    .contatos h1{ 
+        font-size: clamp(2.5rem, 12vw, 4.5rem); 
+    }/*Calmp recebe três valores: mínimo 2.5rem (40px), 
+    ideal 12vw (12% da largura da tela) e máximo 4.5rem (72px). O título encolhe sozinho 
+    conforme a tela. Lembrando que 1rem é (16px)*/
+
+    #svg-fundo{ 
+        width: 70vw; 
+        opacity: 0.4; 
+    }
 }
