@@ -543,6 +543,7 @@ pointer-events: none; /* não atrapalha os cliques */
         padding: 15px 16px;
         height: auto; /*A barra cresce caso os links quebrem*/
         justify-content: center;/*Centraliza o menu*/
+        background-color: var(--cor-fundo);
     }
     
     .nav-principal{
